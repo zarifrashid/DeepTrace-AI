@@ -1,0 +1,7 @@
+numpy==1.26.4
+scipy==1.13.0
+opencv-python-headless==4.9.0.80
+Pillow==10.3.0
+scikit-image==0.23.2
+matplotlib==3.8.4
+pytest==8.2.0

@@ -1,0 +1,117 @@
+cd E:\University\Project\deeptrace-avsync-agent
+
+.venv311\Scripts\activate
+
+python src\stage1_preprocess.py --input samples\fake1.mp4
+
+python src\stage3_audio_analysis.py --scan-dir outputs\scan_eaa263ebdcba
+
+python src\stage4_faster_whisper_transcribe.py --scan-dir outputs\scan_eaa263ebdcba --model base --device cpu --compute-type int8
+
+deactivate
+
+.venv311_cv\Scripts\activate
+
+python src\stage2_mouth_extract.py --scan-dir outputs\scan_eaa263ebdcba
+
+python src\stage5_av_sync_compare.py --scan-dir outputs\scan_eaa263ebdcba
+
+python src\stage6_avsync_agent.py --scan-dir outputs\scan_eaa263ebdcba
+
+
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\fake1.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\fake2.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\real_face_talking_2.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\real_face_talking.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\real_face_talking2.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\video1.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\video2.mp4
+
+cd E:\University\Project\deeptrace-avsync-agent
+.venv311\Scripts\activate
+python src\stage1_preprocess.py --input samples\video3.mp4
+
+-------------------------------------------------------------------------------------
+
+cd E:\University\Project\deeptrace-avsync-agent
+
+echo ============================================================
+echo FIXING MISSING TRANSCRIPTION.JSON FOR ALL 5 SCANS
+echo ============================================================
+
+echo.
+echo ===================== STAGE 4: fake1 =====================
+.venv311\Scripts\python.exe src\stage4_faster_whisper_transcribe.py --scan-dir outputs\scan_a28a3f504056 --model base --device cpu --compute-type int8
+
+echo.
+echo ===================== STAGE 4: fake2 =====================
+.venv311\Scripts\python.exe src\stage4_faster_whisper_transcribe.py --scan-dir outputs\scan_39f21ba63fe9 --model base --device cpu --compute-type int8
+
+echo.
+echo ===================== STAGE 4: real_face_talking_2 =====================
+.venv311\Scripts\python.exe src\stage4_faster_whisper_transcribe.py --scan-dir outputs\scan_166a4dd28698 --model base --device cpu --compute-type int8
+
+echo.
+echo ===================== STAGE 4: real_face_talking =====================
+.venv311\Scripts\python.exe src\stage4_faster_whisper_transcribe.py --scan-dir outputs\scan_c0bce62f9f9e --model base --device cpu --compute-type int8
+
+echo.
+echo ===================== STAGE 4: real_face_talking2 =====================
+.venv311\Scripts\python.exe src\stage4_faster_whisper_transcribe.py --scan-dir outputs\scan_45813d586517 --model base --device cpu --compute-type int8
+
+
+echo.
+echo ============================================================
+echo RUNNING STAGE 5 AND STAGE 6 FOR ALL 5 SCANS
+echo ============================================================
+
+echo.
+echo ===================== FINAL: fake1 =====================
+.venv311_cv\Scripts\python.exe src\stage5_av_sync_compare.py --scan-dir outputs\scan_a28a3f504056
+.venv311_cv\Scripts\python.exe src\stage6_avsync_agent.py --scan-dir outputs\scan_a28a3f504056
+
+echo.
+echo ===================== FINAL: fake2 =====================
+.venv311_cv\Scripts\python.exe src\stage5_av_sync_compare.py --scan-dir outputs\scan_39f21ba63fe9
+.venv311_cv\Scripts\python.exe src\stage6_avsync_agent.py --scan-dir outputs\scan_39f21ba63fe9
+
+echo.
+echo ===================== FINAL: real_face_talking_2 =====================
+.venv311_cv\Scripts\python.exe src\stage5_av_sync_compare.py --scan-dir outputs\scan_166a4dd28698
+.venv311_cv\Scripts\python.exe src\stage6_avsync_agent.py --scan-dir outputs\scan_166a4dd28698
+
+echo.
+echo ===================== FINAL: real_face_talking =====================
+.venv311_cv\Scripts\python.exe src\stage5_av_sync_compare.py --scan-dir outputs\scan_c0bce62f9f9e
+.venv311_cv\Scripts\python.exe src\stage6_avsync_agent.py --scan-dir outputs\scan_c0bce62f9f9e
+
+echo.
+echo ===================== FINAL: real_face_talking2 =====================
+.venv311_cv\Scripts\python.exe src\stage5_av_sync_compare.py --scan-dir outputs\scan_45813d586517
+.venv311_cv\Scripts\python.exe src\stage6_avsync_agent.py --scan-dir outputs\scan_45813d586517
+
+echo.
+echo ============================================================
+echo ALL FIXED RUNS COMPLETE
+echo ============================================================

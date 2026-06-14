@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+__pycache__/
+backend/.venv/
+*.pyc
+
+# Large model binaries (exceed GitHub's 100MB limit; not needed for the
+# lightweight/demo-mode deploy since onnxruntime isn't installed there).
+backend/external_agents/agent1/models/*.onnx

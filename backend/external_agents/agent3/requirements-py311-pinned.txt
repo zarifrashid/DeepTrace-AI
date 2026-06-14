@@ -1,0 +1,8 @@
+# Use this only if you install Python 3.11 or 3.12 and want pinned versions.
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+opencv-python==4.9.0.80
+numpy==1.26.4
+scikit-image==0.23.2
+pydantic==2.7.0

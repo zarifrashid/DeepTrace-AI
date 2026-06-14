@@ -1,0 +1,10 @@
+torch
+torchvision
+torchaudio
+transformers
+sentence-transformers
+open_clip_torch
+easyocr
+Pillow
+numpy
+ImageHash

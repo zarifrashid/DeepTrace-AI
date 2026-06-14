@@ -1,0 +1,11 @@
+numpy
+pillow
+ImageHash
+torch
+torchvision
+torchaudio
+transformers
+sentence-transformers
+open_clip_torch
+easyocr
+opencv-python

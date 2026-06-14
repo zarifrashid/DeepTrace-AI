@@ -1,0 +1,36 @@
+"""
+DeepTrace AI — FastAPI backend entrypoint.
+
+Heavy models are NEVER loaded at startup. Each agent loads its own dependencies
+lazily, only when it actually runs, so the server boots even if torch / whisper
+/ CLIP are missing on the host.
+
+Run:
+    uvicorn main:app --reload --port 8000
+"""
+from __future__ import annotations
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from routers.analyze import router
+
+app = FastAPI(title="DeepTrace AI Backend", version="1.0.0",
+              description="Explainable Multimodal Deepfake Forensics System")
+
+# CORS — allow local frontend dev + Vercel-style deployments.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(router)
+
+
+@app.get("/")
+async def root():
+    return {"service": "DeepTrace AI", "tagline": "DeepTrace doesn't detect fakes. It proves them.",
+            "docs": "/docs", "health": "/api/health"}

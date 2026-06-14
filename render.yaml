@@ -1,0 +1,43 @@
+# Render Blueprint — deploys the FastAPI backend (Docker) and the React
+# frontend (static site) as two services that reference each other's URL.
+#
+# Usage: push this repo to GitHub, then in the Render dashboard choose
+# "New > Blueprint" and point it at the repo. If Render ever changes its
+# Blueprint schema and this fails to parse, see the "Manual setup" section
+# in README.md for the equivalent dashboard steps.
+services:
+  - type: web
+    name: deeptrace-backend
+    env: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: RELOAD
+        value: "false"
+      - key: CORS_ORIGINS
+        fromService:
+          type: web
+          name: deeptrace-frontend
+          property: host
+
+  - type: web
+    name: deeptrace-frontend
+    env: static
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: deeptrace-backend
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

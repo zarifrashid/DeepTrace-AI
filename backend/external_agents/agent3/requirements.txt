@@ -1,0 +1,12 @@
+# DeepTrace Agent 3 base dependencies
+# Recommended Python: 3.11.x on Windows
+
+fastapi>=0.111.0,<1.0.0
+uvicorn[standard]>=0.29.0,<1.0.0
+python-multipart>=0.0.9
+
+# Pinned for Windows stability + MediaPipe legacy API compatibility
+numpy==1.26.4
+opencv-python==4.9.0.80
+scikit-image>=0.23.2
+pydantic>=2.7.0,<3.0.0

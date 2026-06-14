@@ -1,0 +1,111 @@
+"""FastAPI routes: analyze, status, agent health, artifact serving."""
+from __future__ import annotations
+
+import importlib
+import shutil
+from pathlib import Path
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
+
+from adapters.base import AGENT_DIRS
+from deeptrace_core import media_utils, orchestrator, status_store
+from deeptrace_core.artifact_utils import make_scan_folders, resolve_artifact
+
+router = APIRouter()
+
+
+@router.post("/analyze")
+@router.post("/api/analyze")
+async def analyze(file: UploadFile = File(...),
+                  demo_mode: bool = Form(False),
+                  caption: str = Form(""),
+                  ocr_text: str = Form("")):
+    if demo_mode:
+        return JSONResponse(orchestrator.demo_result())
+
+    safe_name = media_utils.sanitize_filename(file.filename or "upload")
+    ext = Path(safe_name).suffix.lower()
+    if ext not in (media_utils.IMAGE_EXTS | media_utils.VIDEO_EXTS):
+        raise HTTPException(status_code=415, detail=f"unsupported file type: {ext or '(none)'}")
+
+    # stage upload into a temporary scan-isolated folder
+    tmp_id = "scan_" + Path(safe_name).stem[:8]
+    folders = make_scan_folders(tmp_id)
+    dest = folders["uploads"] / safe_name
+    try:
+        with dest.open("wb") as f:
+            shutil.copyfileobj(file.file, f)
+    finally:
+        await file.close()
+
+    try:
+        media_utils.validate_upload(dest)
+    except media_utils.UnsupportedMediaError as exc:
+        raise HTTPException(status_code=415, detail=str(exc))
+
+    try:
+        result = orchestrator.analyze_media(str(dest), caption=caption, ocr_text=ocr_text,
+                                            demo_mode=False)
+    except Exception as exc:
+        # never leak a stack trace
+        raise HTTPException(status_code=500, detail=f"analysis_error: {type(exc).__name__}")
+    return JSONResponse(result)
+
+
+@router.get("/api/scan/{scan_id}/status")
+async def scan_status(scan_id: str):
+    s = status_store.get_status(scan_id)
+    if not s:
+        raise HTTPException(status_code=404, detail="unknown scan_id")
+    return s
+
+
+@router.get("/api/artifacts/{scan_id}/{filename}")
+async def get_artifact(scan_id: str, filename: str):
+    path = resolve_artifact(scan_id, filename)
+    if not path:
+        return JSONResponse({"error": "artifact_not_found"}, status_code=404)
+    return FileResponse(str(path))
+
+
+@router.get("/health")
+@router.get("/api/health")
+async def health():
+    return {"status": "ok", "service": "DeepTrace AI Backend",
+            "version": "1.0.0", "demo_mode_available": True}
+
+
+# Map agent id -> a cheap import probe (no heavy model loading).
+_PROBE = {
+    "agent_1": ("agent1", AGENT_DIRS["agent_1"] / "src"),
+    "agent_2": ("agent2", AGENT_DIRS["agent_2"] / "src"),
+    "agent_3": ("temporal_agent", AGENT_DIRS["agent_3"]),
+    "agent_5": ("agent5_semantic_inspector", AGENT_DIRS["agent_5"]),
+}
+
+
+@router.get("/api/agents/status")
+async def agents_status():
+    import sys
+    out = {}
+    for aid, (mod, path) in _PROBE.items():
+        sp = str(path)
+        added = sp not in sys.path
+        if added:
+            sys.path.insert(0, sp)
+        try:
+            importlib.import_module(mod)
+            out[aid] = "available"
+        except ModuleNotFoundError as exc:
+            out[aid] = f"dependency_missing:{exc.name}"
+        except Exception:
+            out[aid] = "entrypoint_missing"
+        finally:
+            if added and sp in sys.path:
+                sys.path.remove(sp)
+    # Agent 4 is subprocess/staged + heavy: skip deep probe.
+    src4 = AGENT_DIRS["agent_4"] / "src" / "stage6_avsync_agent.py"
+    out["agent_4"] = "available" if src4.exists() else "entrypoint_missing"
+    out["agent_4_note"] = "skipped_in_status_check_because_heavy (subprocess/whisper)"
+    return out

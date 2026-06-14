@@ -1,0 +1,24 @@
+# DeepTrace Agent 3 FULL STACK research dependencies
+# Recommended Python: 3.11.x on Windows
+
+-r requirements.txt
+
+# Face landmark temporal stability - pinned because newer MediaPipe may not expose mp.solutions
+mediapipe==0.10.14
+protobuf==4.25.3
+opencv-contrib-python==4.9.0.80
+
+# Transformer video models: VideoMAE / TimeSformer
+# CPU works but is slow. GPU is strongly recommended for repeated tests.
+torch==2.3.0
+torchvision==0.18.0
+transformers==4.41.2
+accelerate>=0.30.0
+Pillow>=10.3.0
+
+# Audio stack belongs to Agent 4. Keep optional so Agent 3 install does not fail.
+librosa>=0.10.2
+soundfile>=0.12.1
+ffmpeg-python>=0.2.0
+# Install WhisperX separately only for Agent 4 if needed:
+# pip install whisperx

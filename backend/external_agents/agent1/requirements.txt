@@ -1,0 +1,27 @@
+# Core / API
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+pydantic==2.7.0
+
+# Image / video processing
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+Pillow==10.3.0
+scikit-image==0.23.2
+scikit-learn==1.5.0
+
+# Optional modern face stack
+# If these fail on your machine, use requirements-lite.txt instead.
+mediapipe==0.10.14
+onnxruntime==1.18.0
+insightface==0.7.3
+
+# Optional future learned detector stack / adapter hooks
+# Not required for the default MVP pipeline.
+torch==2.3.0
+torchvision==0.18.0
+transformers==4.41.0
+
+# Tests
+pytest==8.2.2

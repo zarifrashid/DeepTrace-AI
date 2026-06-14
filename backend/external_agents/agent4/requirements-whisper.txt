@@ -1,0 +1,3 @@
+# Stage 4 transcription environment
+# Use this in a separate .venv311_whisper environment to avoid MediaPipe/protobuf conflicts.
+faster-whisper==1.2.1

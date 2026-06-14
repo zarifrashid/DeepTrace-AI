@@ -1,0 +1,177 @@
+[
+  {
+    "id": "rs-extra-001",
+    "text": "Old video shared as recent political violence in Bangladesh.",
+    "verdict": "misleading",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-002",
+    "text": "AI-generated image of a public figure shared as a real photograph.",
+    "verdict": "synthetic",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-003",
+    "text": "Old photo of a crowd shared with a false claim about a recent political rally.",
+    "verdict": "misleading",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-004",
+    "text": "Edited image of a newspaper headline circulated as authentic news.",
+    "verdict": "false",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-005",
+    "text": "Unrelated accident video shared as a recent incident in Dhaka.",
+    "verdict": "misleading",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-006",
+    "text": "Fake screenshot of a government notice shared on social media.",
+    "verdict": "false",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-007",
+    "text": "AI-generated portrait of a political leader shared as a real photo.",
+    "verdict": "synthetic",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "rs-extra-008",
+    "text": "Old fire incident video reused with a claim about a recent market fire.",
+    "verdict": "misleading",
+    "source": "Rumor Scanner",
+    "url": "https://rumorscanner.com/"
+  },
+  {
+    "id": "afp-extra-001",
+    "text": "Old flood photo reused with a false caption about a recent cyclone.",
+    "verdict": "false",
+    "source": "AFP Fact Check Bangla",
+    "url": "https://factcheck.afp.com/"
+  },
+  {
+    "id": "afp-extra-002",
+    "text": "Video from another country falsely shared as recent unrest in Bangladesh.",
+    "verdict": "misleading",
+    "source": "AFP Fact Check Bangla",
+    "url": "https://factcheck.afp.com/"
+  },
+  {
+    "id": "afp-extra-003",
+    "text": "Manipulated image of a public figure circulated with a fabricated quote.",
+    "verdict": "false",
+    "source": "AFP Fact Check Bangla",
+    "url": "https://factcheck.afp.com/"
+  },
+  {
+    "id": "afp-extra-004",
+    "text": "Old disaster image shared as a new natural disaster in Bangladesh.",
+    "verdict": "misleading",
+    "source": "AFP Fact Check Bangla",
+    "url": "https://factcheck.afp.com/"
+  },
+  {
+    "id": "afp-extra-005",
+    "text": "False claim that a viral image shows a recent election incident.",
+    "verdict": "false",
+    "source": "AFP Fact Check Bangla",
+    "url": "https://factcheck.afp.com/"
+  },
+  {
+    "id": "boom-extra-001",
+    "text": "Doctored screenshot of a news headline shared as if published by a real outlet.",
+    "verdict": "false",
+    "source": "BOOM Bangladesh",
+    "url": "https://www.boombd.com/"
+  },
+  {
+    "id": "boom-extra-002",
+    "text": "Fake social media post screenshot attributed to a public figure.",
+    "verdict": "false",
+    "source": "BOOM Bangladesh",
+    "url": "https://www.boombd.com/"
+  },
+  {
+    "id": "boom-extra-003",
+    "text": "Old image of a protest reused with a misleading claim about a current event.",
+    "verdict": "misleading",
+    "source": "BOOM Bangladesh",
+    "url": "https://www.boombd.com/"
+  },
+  {
+    "id": "boom-extra-004",
+    "text": "Edited video clip shared without context to misrepresent a public statement.",
+    "verdict": "misleading",
+    "source": "BOOM Bangladesh",
+    "url": "https://www.boombd.com/"
+  },
+  {
+    "id": "boom-extra-005",
+    "text": "Fabricated breaking news graphic shared on Facebook and messaging apps.",
+    "verdict": "false",
+    "source": "BOOM Bangladesh",
+    "url": "https://www.boombd.com/"
+  },
+  {
+    "id": "dismislab-extra-001",
+    "text": "Deepfake video of a celebrity used to promote a fake investment scheme.",
+    "verdict": "synthetic",
+    "source": "Dismislab",
+    "url": "https://dismislab.com/"
+  },
+  {
+    "id": "dismislab-extra-002",
+    "text": "Synthetic voice or video clip used to falsely endorse an online platform.",
+    "verdict": "synthetic",
+    "source": "Dismislab",
+    "url": "https://dismislab.com/"
+  },
+  {
+    "id": "dismislab-extra-003",
+    "text": "Misleading image post claiming an old event happened recently.",
+    "verdict": "misleading",
+    "source": "Dismislab",
+    "url": "https://dismislab.com/"
+  },
+  {
+    "id": "dismislab-extra-004",
+    "text": "False claim spread using a cropped screenshot of a news report.",
+    "verdict": "false",
+    "source": "Dismislab",
+    "url": "https://dismislab.com/"
+  },
+  {
+    "id": "factwatch-extra-001",
+    "text": "Old photograph shared as evidence of a recent political clash.",
+    "verdict": "misleading",
+    "source": "Fact-Watch",
+    "url": "https://fact-watch.org/"
+  },
+  {
+    "id": "factwatch-extra-002",
+    "text": "False social media claim about a public health emergency using an unrelated image.",
+    "verdict": "false",
+    "source": "Fact-Watch",
+    "url": "https://fact-watch.org/"
+  },
+  {
+    "id": "factwatch-extra-003",
+    "text": "Misleading claim about a government decision shared with an old screenshot.",
+    "verdict": "misleading",
+    "source": "Fact-Watch",
+    "url": "https://fact-watch.org/"
+  }
+]

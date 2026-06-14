@@ -1,0 +1,23 @@
+# DeepTrace AI — integration backend (core API layer)
+# Heavy per-agent ML deps live in each external_agents/<agent>/requirements*.txt
+# and are loaded lazily. Install those only for the agents you want to run "real".
+
+fastapi==0.111.0
+uvicorn[standard]==0.29.0
+python-multipart==0.0.9
+pydantic==2.7.0
+
+# Shared media stack (used by Agents 1/2/3 fallback + media_utils)
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+Pillow==10.3.0
+scikit-image==0.23.2
+scipy==1.13.0
+PyWavelets==1.6.0          # required by Agent 2 (lighting/wavelet); without it Agent 2 fails gracefully
+
+# ---- OPTIONAL per-agent extras (install to make an agent "real" instead of fallback) ----
+# Agent 1 (face):        mediapipe==0.10.14  insightface==0.7.3  onnxruntime==1.18.0
+# Agent 3 (VideoMAE):    torch==2.3.0  torchvision==0.18.0  transformers==4.41.2  accelerate
+# Agent 4 (AV-sync):     faster-whisper  librosa  soundfile  ffmpeg-python  mediapipe  (+ system ffmpeg)
+# Agent 5 (semantic):    torch  transformers  open_clip_torch  sentence-transformers  easyocr
+# Explainer LLM (opt.):  openai   (set OPENAI_API_KEY; otherwise rule-based report is used)

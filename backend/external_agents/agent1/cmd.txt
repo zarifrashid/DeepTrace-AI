@@ -1,0 +1,4 @@
+python run_cli.py --input samples\p1.png --output outputs\p1_v24_model_test
+python run_cli.py --input samples\p2.png --output outputs\p2_v24_model_test
+python run_cli.py --input samples\p3.jpg --output outputs\p3_v24_model_test
+python run_cli.py --input samples\p4.jpg --output outputs\p4_v24_model_test

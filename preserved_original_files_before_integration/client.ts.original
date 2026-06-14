@@ -1,0 +1,98 @@
+export type Verdict = "MANIPULATED" | "AUTHENTIC" | "UNCERTAIN";
+
+export interface AgentProgress {
+  agent_name: string;
+  display_name: string;
+  status: "PENDING" | "RUNNING" | "DONE" | "SKIPPED";
+  score?: number | null;
+}
+
+export interface StatusResponse {
+  task_id: string;
+  scan_id: string;
+  progress: number;
+  complete: boolean;
+  agents: AgentProgress[];
+}
+
+export interface AnalyzeResponse {
+  scan_id: string;
+  task_id: string;
+  message: string;
+}
+
+export interface AgentResult {
+  agent_name: string;
+  display_name: string;
+  score: number;
+  applicable: boolean;
+  evidence: {
+    summary: string;
+    details: Record<string, unknown>;
+    detected_anomalies: string[];
+  };
+}
+
+export interface ReportResponse {
+  scan_id: string;
+  verdict: Verdict;
+  confidence: number;
+  uncertainty: number;
+  agent_scores: Record<string, number>;
+  agent_results: AgentResult[];
+  suspicious_regions: Array<{ x1: number; y1: number; x2: number; y2: number }>;
+  heatmap_base64: string;
+  report_en: string;
+  report_bn: string;
+  anomaly_timeline: Array<{ timestamp: number; severity: number; label: string }>;
+  processing_time: number;
+  file_type: "image" | "video";
+  filename: string;
+  timestamp: string;
+  demo_mode: boolean;
+}
+
+const API_BASE = import.meta.env.VITE_API_URL || "";
+
+async function handleResponse<T>(res: Response): Promise<T> {
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `Request failed (${res.status})`);
+  }
+  return res.json() as Promise<T>;
+}
+
+export async function analyzeMedia(file: File, demoMode: boolean): Promise<AnalyzeResponse> {
+  const form = new FormData();
+  form.append("file", file);
+  form.append("demo_mode", String(demoMode));
+
+  const res = await fetch(`${API_BASE}/analyze`, {
+    method: "POST",
+    body: form,
+  });
+  return handleResponse<AnalyzeResponse>(res);
+}
+
+export async function getStatus(taskId: string): Promise<StatusResponse> {
+  const res = await fetch(`${API_BASE}/status/${taskId}`);
+  return handleResponse<StatusResponse>(res);
+}
+
+export async function getReport(scanId: string): Promise<ReportResponse> {
+  const res = await fetch(`${API_BASE}/report/${scanId}`);
+  return handleResponse<ReportResponse>(res);
+}
+
+export function getReportPdfUrl(scanId: string): string {
+  return `${API_BASE}/report/${scanId}/pdf`;
+}
+
+export async function checkHealth(): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_BASE}/health`);
+    return res.ok;
+  } catch {
+    return false;
+  }
+}

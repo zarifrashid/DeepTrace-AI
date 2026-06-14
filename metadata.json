@@ -1,0 +1,6 @@
+{
+  "name": "DeepTrace AI",
+  "description": "Explainable Multimodal Deepfake Forensics System that provides actionable, court-room ready evidence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

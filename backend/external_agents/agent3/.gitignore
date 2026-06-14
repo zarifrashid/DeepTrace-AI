@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+outputs/*.json
+samples/*.mp4
+samples/*.mov
+samples/*.avi
+samples/*.mkv
+.env

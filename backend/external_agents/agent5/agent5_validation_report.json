@@ -1,0 +1,112 @@
+{
+  "agent": "Agent 5 — Semantic Context Inspector",
+  "project": "DeepTrace AI",
+  "team": "500 Idea Server Error",
+  "validation_time": "2026-06-07T02:38:58.171340",
+  "knowledge_base_records": 30,
+  "status": "STANDALONE_DEMO_READY",
+  "cases": [
+    {
+      "case": "Real image with correct caption",
+      "score": 0.2393,
+      "applicable": true,
+      "flags": [],
+      "matched_kb": false,
+      "best_kb_match": {
+        "claim": "Fake social media post screenshot attributed to a public figure.",
+        "verdict": "false",
+        "source": "BOOM Bangladesh",
+        "url": "https://www.boombd.com/",
+        "similarity": 0.7759
+      },
+      "ocr_text_preview": "",
+      "sub_scores": {
+        "cic": 0.111,
+        "zss": 0.563,
+        "mpr": 0.05,
+        "ccad": null,
+        "ccn": null
+      },
+      "processing_time": 24.821,
+      "wall_time": 24.821,
+      "explanations": [
+        "Caption-image similarity is low (0.02), but this signal is not treated as decisive alone to avoid false positives. Stronger evidence such as knowledge-base match or OCR contradiction is required.",
+        "Synthetic-signature probability 0.56 (low).",
+        "No strong match against the fact-check knowledge base.",
+        "CCAD reference manifold not loaded; skipped.",
+        "No substantial on-image text; claim check skipped."
+      ]
+    },
+    {
+      "case": "Real image with known-false misleading caption",
+      "score": 0.8,
+      "applicable": true,
+      "flags": [
+        "matches_known_misinformation"
+      ],
+      "matched_kb": true,
+      "best_kb_match": {
+        "claim": "Old photo of a flood reused with a false caption about a recent cyclone.",
+        "verdict": "false",
+        "source": "AFP Fact Check Bangla",
+        "url": "https://factcheck.afp.com/",
+        "similarity": 0.9289
+      },
+      "ocr_text_preview": "",
+      "sub_scores": {
+        "cic": 0.0962,
+        "zss": 0.563,
+        "mpr": 0.9645,
+        "ccad": null,
+        "ccn": null
+      },
+      "processing_time": 2.393,
+      "wall_time": 2.393,
+      "explanations": [
+        "Caption-image similarity is low (0.03), but this signal is not treated as decisive alone to avoid false positives. Stronger evidence such as knowledge-base match or OCR contradiction is required.",
+        "Synthetic-signature probability 0.56 (low).",
+        "Matched a known fact-checked item via text_emb (verdict='false', source='AFP Fact Check Bangla', sim=0.93).",
+        "CCAD reference manifold not loaded; skipped.",
+        "No substantial on-image text; claim check skipped."
+      ]
+    },
+    {
+      "case": "Bangla screenshot OCR and semantic extraction",
+      "score": 0.175,
+      "applicable": true,
+      "flags": [
+        "caption_image_mismatch"
+      ],
+      "matched_kb": false,
+      "best_kb_match": {
+        "claim": "Old video shared as recent political violence in Bangladesh.",
+        "verdict": "misleading",
+        "source": "Rumor Scanner",
+        "url": "https://rumorscanner.com/",
+        "similarity": 0.7898
+      },
+      "ocr_text_preview": "প্রথম আলোর নিউজ এলাট পেতে চান? সর্বশেষ বাংলাদেশ রাজনীতি বিশ্ব বাণিজ্য মতামত খেলা 0 InSTEযT PULLCRePT mit PCuICce৭' বাংলাদেশ রাজধানী জেলা করোনাভাইরাস অপরাধ পরিবেশ গুগখ্ক আগমেদ প্রকাশনা অনুষ্ঠানে বক্তারা কারাগারে নির্যাতনের শিকার হয়ে মুশতাকের মৃত্যু রাষ্ট্রের ব্যর্থতা বক্তারা বলেন, গাজীপুরের কাশিমপুর",
+      "sub_scores": {
+        "cic": 0.2503,
+        "zss": 0.2336,
+        "mpr": 0.05,
+        "ccad": null,
+        "ccn": 0.1
+      },
+      "processing_time": 24.986,
+      "wall_time": 24.987,
+      "explanations": [
+        "On-image text detected: \"প্রথম আলোর নিউজ এলাট পেতে চান? সর্বশেষ বাংলাদেশ রাজনীতি বিশ্ব বাণিজ্য মতামত খেলা 0 InSTEযT PULLCRePT mit PCuICce৭' বাংলা\"",
+        "Caption-image similarity is low (-0.01); the caption may not describe this image (possible out-of-context reuse).",
+        "Synthetic-signature probability 0.23 (low).",
+        "No strong match against the fact-check knowledge base.",
+        "CCAD reference manifold not loaded; skipped."
+      ]
+    }
+  ],
+  "summary": {
+    "case_1_expected": "Low suspicion for real image with correct caption",
+    "case_2_expected": "High suspicion for known-false misleading caption",
+    "case_3_expected": "Bangla OCR text extraction from real screenshot"
+  }
+}

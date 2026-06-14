@@ -1,0 +1,11 @@
+__pycache__/
+**/__pycache__/
+*.pyc
+.venv/
+**/.venv/
+outputs/
+*.log
+
+# Lightweight/demo deploy: onnxruntime isn't installed, so the 328MB face
+# forgery model can't be loaded anyway -- exclude it to keep the image small.
+external_agents/agent1/models/*.onnx

@@ -1,0 +1,14 @@
+{
+  "version": "2.4.0",
+  "score_ranges": {
+    "low_suspicion_max": 0.30,
+    "suspicious_min": 0.64
+  },
+  "recommended_dataset_minimum": {
+    "real_images": 50,
+    "ai_or_fake_images": 50,
+    "real_videos": 10,
+    "fake_videos": 10
+  },
+  "note": "For best outputs on your target demo set, calibrate on a local real/fake validation folder instead of tuning one image at a time."
+}
