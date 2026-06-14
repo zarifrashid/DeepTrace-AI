@@ -28,10 +28,14 @@ _DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://localhost:3001,http://127.
 
 
 def _normalize_origin(origin: str) -> str:
-    # Some PaaS blueprints (e.g. Render's `fromService`/`property: host`) only
-    # provide a bare hostname. Browsers always send a scheme in the Origin
-    # header, so assume https:// for entries that don't specify one.
+    # Some PaaS blueprints provide cross-service references as bare values.
+    # Render's `fromService`/`property: host` in particular returns just the
+    # service *slug* (e.g. "deeptrace-frontend-r0cu"), not the full
+    # "<slug>.onrender.com" hostname browsers send in the Origin header --
+    # reconstruct it for bare, dot-less values before assuming https://.
     if "://" not in origin:
+        if "." not in origin:
+            origin = f"{origin}.onrender.com"
         return f"https://{origin}"
     return origin
 

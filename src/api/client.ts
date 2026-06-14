@@ -79,14 +79,20 @@ export interface ReportResponse {
   raw_deeptrace?: Record<string, unknown>;
 }
 
-// Some PaaS blueprints (e.g. Render's `fromService`/`property: host`) only
-// provide a bare hostname for cross-service URLs. Assume https:// for any
-// value that doesn't already specify a scheme or a relative path.
+// Some PaaS blueprints provide cross-service references as bare values.
+// Render's `fromService`/`property: host` in particular returns just the
+// service *slug* (e.g. "deeptrace-backend-xxxx"), not the full
+// "<slug>.onrender.com" hostname -- reconstruct it for bare, dot-less values
+// before assuming https://.
 const _rawApiBase = import.meta.env.VITE_API_URL || "";
-const API_BASE =
-  _rawApiBase && !/^https?:\/\//i.test(_rawApiBase) && !_rawApiBase.startsWith("/")
-    ? `https://${_rawApiBase}`
-    : _rawApiBase;
+let _apiBase = _rawApiBase;
+if (_apiBase && !/^https?:\/\//i.test(_apiBase) && !_apiBase.startsWith("/")) {
+  if (!_apiBase.includes(".")) {
+    _apiBase = `${_apiBase}.onrender.com`;
+  }
+  _apiBase = `https://${_apiBase}`;
+}
+const API_BASE = _apiBase;
 
 async function handleResponse<T>(res: Response): Promise<T> {
   if (!res.ok) {
